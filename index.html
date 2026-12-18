@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freelance Hourly Rate Calculator – What Should You Charge?</title>
+<meta name="description" content="Free freelance rate calculator. Enter the income you want, your taxes, expenses and time off, and get the hourly and daily rate you need to charge.">
+<style>
+:root{--bg:#f1f3f6;--ink:#101828;--mute:#5b6577;--line:#d5dae3;--card:#ffffff;--accent:#1f4fd8;--hi:#f5c542}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:28px 18px 56px}
+h1{font:700 clamp(1.7rem,6vw,2.4rem)/1.15 Georgia,"Times New Roman",serif;margin:0 0 8px}
+.lead{color:var(--mute);margin:0 0 24px;max-width:60ch}
+.result{background:var(--ink);color:#fff;border-radius:6px;padding:22px 20px;margin-bottom:22px;border-bottom:6px solid var(--hi)}
+.result .big{font:700 clamp(2.6rem,13vw,4.2rem)/1 Georgia,serif;margin:4px 0 2px}
+.result p{margin:0;color:#c7cedb}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.grid2 div{border-top:1px solid #3a4558;padding-top:10px}
+.grid2 b{display:block;font-size:1.25rem;color:#fff}
+form{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-weight:600;font-size:.92rem;margin:0 0 4px}
+.field{margin-bottom:14px}
+.hint{display:block;font-weight:400;color:var(--mute);font-size:.8rem}
+input,select{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink)}
+input:focus,select:focus,summary:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+h2{font:700 1.35rem/1.25 Georgia,serif;margin:34px 0 10px}
+details{border-top:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0 0;color:var(--mute)}
+.note{font-size:.82rem;color:var(--mute);margin-top:30px}
+@media(max-width:480px){.row,.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<h1>Freelance hourly rate calculator</h1>
+<p class="lead">Work out what to charge so that, after taxes, expenses and unpaid time off, you still take home the income you want.</p>
+
+<section class="result" aria-live="polite">
+  <p>You should charge at least</p>
+  <div class="big" id="hourly">–</div>
+  <p>per billable hour</p>
+  <div class="grid2">
+    <div><b id="daily">–</b>per day</div>
+    <div><b id="monthly">–</b>revenue per month</div>
+    <div><b id="yearly">–</b>revenue per year</div>
+    <div><b id="hours">–</b>billable hours per year</div>
+  </div>
+</section>
+
+<form id="f" onsubmit="return false">
+  <div class="field"><label for="cur">Currency</label>
+    <select id="cur">
+      <option>USD</option><option>EUR</option><option>GBP</option><option>CAD</option><option>AUD</option>
+      <option>AED</option><option>INR</option><option>BRL</option><option>MXN</option><option>CHF</option>
+    </select></div>
+  <div class="row">
+    <div class="field"><label for="net">Yearly take-home income<span class="hint">What you want in your pocket after tax</span></label>
+      <input id="net" type="number" min="0" value="60000" inputmode="decimal"></div>
+    <div class="field"><label for="tax">Tax rate (%)<span class="hint">Income tax + social charges, your estimate</span></label>
+      <input id="tax" type="number" min="0" max="80" value="25" inputmode="decimal"></div>
+  </div>
+  <div class="row">
+    <div class="field"><label for="exp">Business expenses per year<span class="hint">Software, equipment, insurance, accountant</span></label>
+      <input id="exp" type="number" min="0" value="6000" inputmode="decimal"></div>
+    <div class="field"><label for="buf">Safety margin (%)<span class="hint">For slow months and late payments</span></label>
+      <input id="buf" type="number" min="0" max="100" value="10" inputmode="decimal"></div>
+  </div>
+  <div class="row">
+    <div class="field"><label for="dpw">Working days per week</label>
+      <input id="dpw" type="number" min="1" max="7" step="0.5" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="hpd">Billable hours per day<span class="hint">Admin and sales time doesn't count</span></label>
+      <input id="hpd" type="number" min="1" max="16" step="0.5" value="5" inputmode="decimal"></div>
+  </div>
+  <div class="field"><label for="off">Weeks off per year<span class="hint">Vacation, public holidays, sick days</span></label>
+    <input id="off" type="number" min="0" max="51" value="6" inputmode="decimal"></div>
+</form>
+
+<h2>How the rate is calculated</h2>
+<p>We start from the take-home income you want and add the tax you will owe, then your business expenses, then a safety margin. That total is the revenue you must bill in a year. Dividing it by the hours you can really bill (days per week × billable hours per day × weeks worked) gives your hourly rate.</p>
+
+<h2>Questions</h2>
+<details><summary>Why are my billable hours lower than my working hours?</summary><p>Freelancers spend a large part of the week on invoicing, emails, finding clients and learning. Only the hours you can charge for count, so 4 to 6 billable hours per day is realistic for a full-time freelancer.</p></details>
+<details><summary>What tax rate should I enter?</summary><p>Use the share of your profit that goes to income tax and social contributions in your country. If you're unsure, ask an accountant or check your tax authority's website.</p></details>
+<details><summary>Should I charge hourly or per project?</summary><p>Use the hourly rate as a floor. For a project quote, estimate the hours, multiply by this rate, and add a buffer for revisions.</p></details>
+
+<p class="note">This calculator gives an estimate for planning purposes only. It is not financial, tax or legal advice.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const ids=["cur","net","tax","exp","buf","dpw","hpd","off"];
+function n(id){const v=parseFloat($(id).value);return isFinite(v)&&v>=0?v:0}
+function calc(){
+  const cur=$("cur").value;
+  const fmt=(v,d)=>new Intl.NumberFormat(undefined,{style:"currency",currency:cur,maximumFractionDigits:d}).format(v);
+  const tax=Math.min(n("tax"),95)/100;
+  const profit=n("net")/(1-tax);
+  const revenue=(profit+n("exp"))*(1+n("buf")/100);
+  const hours=n("dpw")*Math.max(52-n("off"),0)*n("hpd");
+  if(hours<=0){["hourly","daily","monthly","yearly","hours"].forEach(i=>$(i).textContent="–");return}
+  $("hourly").textContent=fmt(revenue/hours,2);
+  $("daily").textContent=fmt(revenue/hours*n("hpd"),0);
+  $("monthly").textContent=fmt(revenue/12,0);
+  $("yearly").textContent=fmt(revenue,0);
+  $("hours").textContent=Math.round(hours).toLocaleString();
+}
+ids.forEach(i=>$(i).addEventListener("input",calc));
+calc();
+</script>
+</body>
+</html>
